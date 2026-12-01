@@ -1,0 +1,247 @@
+/* ==========================================================================
+   ACID AI — Layout Architecture
+   Compact Top Nav, Mode & Scenario Navigation, Timeline & 46/54 Workbench
+   Responsive breakpoints are centralized in responsive.css.
+   ========================================================================== */
+
+@layer layout {
+  .top-nav-bar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--z-header);
+    background: var(--bg-canvas);
+    border-block-end: var(--border-width) solid var(--border-subtle);
+  }
+
+  header.app-header {
+    inline-size: 100%;
+    max-inline-size: var(--container-max);
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-block-size: var(--header-min-height);
+    padding-block: var(--space-2);
+    padding-inline: var(--space-6);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-inline-size: 0;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+    min-inline-size: 0;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    min-inline-size: 0;
+  }
+
+  .container {
+    inline-size: 100%;
+    max-inline-size: var(--container-max);
+    margin-inline: auto;
+    padding-block: var(--space-5) var(--space-12);
+    padding-inline: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .mode-tabs-wrapper {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-1);
+    border-block-end: var(--border-width) solid var(--border-subtle);
+    inline-size: 100%;
+    overflow-x: auto;
+  }
+
+  .control-strip {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .control-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-block-end: var(--space-4);
+  }
+
+  .provider-toggle-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-1);
+    min-inline-size: 0;
+  }
+
+  .provider-toggle-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .repo-selection-bar {
+    margin-block-end: var(--space-3);
+  }
+
+  .repo-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-block-end: var(--space-3);
+  }
+
+  .meta-pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    min-inline-size: 0;
+  }
+
+  .repo-details-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .repo-delivery-settings {
+    margin-block-start: var(--space-3);
+    margin-block-end: var(--space-4);
+  }
+
+  .repo-delivery-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .repo-action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+
+  .action-btn-group {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .run-status-area {
+    flex: 1 1 320px;
+    min-inline-size: 0;
+  }
+
+  .scenario-mobile-select-wrap {
+    display: none;
+    margin-block-end: var(--space-3);
+  }
+
+  .stepper-container {
+    padding: var(--space-3) var(--space-5);
+  }
+
+  .stepper {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-2);
+    position: relative;
+  }
+
+  .main-workspace {
+    display: grid;
+    grid-template-columns: var(--workbench-left-track) var(--workbench-right-track);
+    gap: var(--space-5);
+    align-items: start;
+    container: workspace / inline-size;
+  }
+
+  .left-column,
+  .right-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-inline-size: 0;
+  }
+
+  .left-column {
+    position: sticky;
+    inset-block-start: calc(var(--header-min-height) + var(--space-4));
+  }
+
+  .history-section {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .history-table-wrapper {
+    inline-size: 100%;
+    max-block-size: 460px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    container-type: inline-size;
+  }
+
+  dialog.report-dialog {
+    margin: auto;
+    padding: 0;
+    inline-size: min(94dvw, 920px);
+    max-inline-size: 920px;
+    max-block-size: min(88dvh, 920px);
+    border: var(--border-width) solid var(--border-default);
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-modal);
+    overflow: hidden;
+  }
+
+  dialog.report-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  dialog.report-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog.report-dialog::backdrop {
+    background: rgba(5, 8, 13, 0.78);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .modal-body {
+    padding: var(--space-5);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}

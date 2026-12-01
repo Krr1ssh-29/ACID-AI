@@ -1,0 +1,311 @@
+/* ==========================================================================
+   ACID AI — Centralized Responsive Breakpoints
+   Desktop (1920..1366) -> Tablet (1024..768) -> Mobile (430..360)
+   ========================================================================== */
+
+@layer responsive {
+  /* Technical content wrapping across all widths */
+  .repo-meta-pill,
+  .repo-meta-pill strong,
+  .run-status-subtitle,
+  .stop-reason-box,
+  .attempt-details,
+  .diagnosis-root-cause,
+  .fix-desc,
+  .patch-target-files,
+  .evidence-code,
+  .report-scope-box,
+  .alert-text p,
+  .inline-feedback {
+    overflow-wrap: anywhere;
+  }
+
+  .terminal-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-shrink: 0;
+  }
+
+  .terminal-copy-status {
+    font-size: var(--text-2xs);
+    color: var(--status-success-fg);
+  }
+
+  /* ------------------------------------------------------------------------
+     Standard Laptop Optimization (<= 1400px: 1366x768)
+     ------------------------------------------------------------------------ */
+  @media (max-width: 1400px) {
+    .container {
+      padding-block: var(--space-4) var(--space-8);
+      padding-inline: var(--space-5);
+      gap: var(--space-3);
+    }
+
+    .terminal-body {
+      max-block-size: min(420px, 52dvh);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Tablet Landscape & Scenario Grid Adaptation (<= 1240px)
+     ------------------------------------------------------------------------ */
+  @media (max-width: 1240px) {
+    .scenarios-strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Tablet (<= 1040px: 1024px, 900px, 768px)
+     ------------------------------------------------------------------------ */
+  @media (max-width: 1040px) {
+    .main-workspace {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+
+    .left-column {
+      position: static;
+    }
+
+    .provider-toggle-group {
+      align-items: flex-start;
+    }
+
+    .terminal-body {
+      max-block-size: 380px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    header.app-header {
+      padding-inline: var(--space-4);
+    }
+
+    .container {
+      padding-inline: var(--space-4);
+    }
+
+    .stepper-container {
+      overflow-x: auto;
+    }
+
+    .stepper {
+      min-inline-size: 560px;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Mobile (<= 680px: 430px, 390px, 375px, 360px)
+     ------------------------------------------------------------------------ */
+  @media (max-width: 680px) {
+    .top-nav-bar {
+      position: static;
+    }
+
+    header.app-header {
+      padding-inline: var(--space-3);
+      padding-block: var(--space-2);
+      gap: var(--space-2);
+    }
+
+    .brand-subtitle,
+    .nav-divider {
+      display: none;
+    }
+
+    .header-actions {
+      inline-size: 100%;
+      justify-content: space-between;
+    }
+
+    .container {
+      padding-inline: var(--space-3);
+      padding-block: var(--space-3) var(--space-8);
+      gap: var(--space-3);
+    }
+
+    .control-strip,
+    .stepper-container,
+    .history-section {
+      padding: var(--space-3);
+    }
+
+    .card-header,
+    .card-body {
+      padding-inline: var(--space-3);
+    }
+
+    .mode-tab {
+      padding-inline: var(--space-3);
+      font-size: var(--text-xs);
+    }
+
+    .toggle-switch-wrapper {
+      inline-size: 100%;
+    }
+
+    .toggle-btn {
+      flex: 1 1 auto;
+      text-align: center;
+    }
+
+    .repo-input-wrapper {
+      padding: var(--space-2);
+    }
+
+    .repo-input-wrapper .btn-secondary {
+      inline-size: 100%;
+    }
+
+    .delivery-token-group,
+    .delivery-token-input {
+      inline-size: 100%;
+    }
+
+    .action-btn-group,
+    .btn-primary-action {
+      inline-size: 100%;
+    }
+
+    .run-status-area {
+      flex-basis: 100%;
+    }
+
+    .run-status-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    /* Deliberate Mobile Scenario Selection: accessible dropdown replaces 6-card grid */
+    .scenario-mobile-select-wrap {
+      display: block;
+      margin-block-end: 0;
+    }
+
+    .scenarios-strip {
+      display: none;
+    }
+
+    /* Vertical Pipeline Timeline on Mobile */
+    .stepper-container {
+      overflow-x: visible;
+    }
+
+    .stepper {
+      min-inline-size: 0;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2);
+    }
+
+    .stepper::before {
+      inset-block: 14px;
+      inset-inline-start: calc((var(--stepper-node-size) / 2) - 0.5px);
+      inset-inline-end: auto;
+      inline-size: 1px;
+      block-size: auto;
+    }
+
+    .step-node {
+      flex-direction: row;
+      justify-content: flex-start;
+      text-align: start;
+      gap: var(--space-3);
+      padding-block: 2px;
+    }
+
+    .attempts-summary-grid,
+    .diagnosis-meta-grid,
+    .report-overview-grid,
+    .modal-tech-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .summary-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+
+    .report-actions-row {
+      justify-content: stretch;
+    }
+
+    .report-actions-row .btn-secondary,
+    .report-actions-row .btn-primary-action {
+      flex: 1 1 calc(50% - var(--space-1));
+    }
+
+    .terminal-header {
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .terminal-header-actions {
+      inline-size: 100%;
+      justify-content: space-between;
+    }
+
+    .log-filter-input {
+      inline-size: 140px;
+      flex: 1 1 auto;
+    }
+
+    .terminal-body {
+      max-block-size: 300px;
+      font-size: 0.75rem;
+    }
+
+    .diff-container {
+      max-block-size: 240px;
+      font-size: 0.75rem;
+    }
+
+    dialog.report-dialog {
+      inline-size: calc(100dvw - 16px);
+      max-block-size: 92dvh;
+    }
+
+    dialog.confirm-dialog {
+      inline-size: calc(100dvw - 24px);
+    }
+
+    .toast-region {
+      inset-inline: var(--space-3);
+      inset-block-end: var(--space-3);
+      inline-size: auto;
+      max-inline-size: none;
+    }
+
+    .modal-header,
+    .modal-body {
+      padding: var(--space-3);
+    }
+
+    .modal-feedback-bar {
+      margin: var(--space-2) var(--space-3) 0;
+    }
+
+    .modal-actions {
+      inline-size: 100%;
+    }
+
+    .modal-actions > button {
+      flex: 1 1 auto;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Touch Target Minimums on Coarse Pointers (WCAG 2.5.8)
+     ------------------------------------------------------------------------ */
+  @media (pointer: coarse) {
+    button,
+    .mode-tab,
+    .toggle-btn,
+    .scenario-btn,
+    select,
+    .history-run-link {
+      min-block-size: 40px;
+    }
+  }
+}

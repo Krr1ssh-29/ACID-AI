@@ -1,0 +1,176 @@
+/* ==========================================================================
+   ACID AI — Base Styles & Normalization
+   Targeted element resets (no global * reset), typography, focus & scrollbars
+   ========================================================================== */
+
+@layer reset {
+  html {
+    box-sizing: border-box;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body,
+  h1, h2, h3, h4, h5, h6,
+  p, ul, ol, figure, blockquote, pre {
+    margin: 0;
+  }
+
+  ul, ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  svg {
+    display: block;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    letter-spacing: var(--tracking-normal);
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
+    min-block-size: 100dvh;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  code {
+    font-size: 0.92em;
+  }
+
+  a:any-link {
+    color: var(--text-link);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+
+  :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+  }
+
+  @media (forced-colors: active) {
+    :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
+
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .skip-link:focus-visible {
+    position: fixed;
+    inset-block-start: var(--space-3);
+    inset-inline-start: var(--space-3);
+    z-index: var(--z-toast);
+    padding: var(--space-2) var(--space-4);
+    background: var(--bg-surface-elevated);
+    color: var(--text-primary);
+    border: var(--border-width) solid var(--border-focus);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+    box-shadow: var(--shadow-md);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .terminal-body,
+  .diff-container,
+  .modal-body,
+  .history-table-wrapper,
+  .scenarios-strip {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(161, 170, 186, 0.22) transparent;
+  }
+
+  .terminal-body,
+  .diff-container,
+  .modal-body,
+  .history-table-wrapper {
+    scrollbar-gutter: stable;
+  }
+
+  .terminal-body::-webkit-scrollbar,
+  .diff-container::-webkit-scrollbar,
+  .modal-body::-webkit-scrollbar,
+  .history-table-wrapper::-webkit-scrollbar,
+  .scenarios-strip::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  .terminal-body::-webkit-scrollbar-track,
+  .diff-container::-webkit-scrollbar-track,
+  .modal-body::-webkit-scrollbar-track,
+  .history-table-wrapper::-webkit-scrollbar-track,
+  .scenarios-strip::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .terminal-body::-webkit-scrollbar-thumb,
+  .diff-container::-webkit-scrollbar-thumb,
+  .modal-body::-webkit-scrollbar-thumb,
+  .history-table-wrapper::-webkit-scrollbar-thumb,
+  .scenarios-strip::-webkit-scrollbar-thumb {
+    background: rgba(161, 170, 186, 0.22);
+    border-radius: var(--radius-xs);
+  }
+
+  .terminal-body::-webkit-scrollbar-thumb:hover,
+  .diff-container::-webkit-scrollbar-thumb:hover,
+  .modal-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(161, 170, 186, 0.36);
+  }
+}

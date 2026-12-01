@@ -3,76 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ACID AI — AI-Powered CI/CD Failure Diagnosis &amp; Self-Healing</title>
-  <meta name="description" content="ACID AI — AI-Powered CI/CD Failure Diagnosis &amp; Self-Healing. Detects pipeline failures, diagnoses root cause, generates minimal patches, and enforces fail-closed isolated verification.">
+  <title>ACID AI — CI/CD Failure Diagnosis &amp; Self-Healing</title>
+  <meta name="description" content="ACID AI — CI/CD Failure Diagnosis &amp; Self-Healing. Detects pipeline failures, diagnoses root cause, generates minimal patches, and enforces fail-closed isolated verification.">
 
   <!-- Typography: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <div class="container">
-    <!-- Top Header -->
-    <header class="app-header glass-panel">
+  <a href="#main-workbench" class="skip-link visually-hidden">Skip to main workspace</a>
+
+  <!-- Global Top Navigation Bar -->
+  <div class="top-nav-bar">
+    <header class="app-header">
       <div class="brand">
-        <div class="brand-icon">⚡</div>
+        <div class="brand-icon" aria-hidden="true">
+          <span class="icon-slot" data-icon="zap" data-icon-class="icon icon-md"></span>
+        </div>
         <div class="brand-text">
-          <h1>ACID AI <span style="font-size:12px;font-weight:600;color:var(--brand-primary);background:rgba(99,102,241,0.15);padding:2px 8px;border-radius:6px;border:1px solid rgba(99,102,241,0.3)">HACKATHON DEMO</span></h1>
-          <p>Diagnose failures. Propose fixes. Verify safely.</p>
+          <h1>ACID AI <span class="brand-badge">HACKATHON DEMO</span></h1>
+          <span class="brand-subtitle">CI/CD Failure Intelligence</span>
         </div>
       </div>
 
       <div class="header-actions">
         <div class="status-pill" id="docker-status-pill">
-          <span class="status-dot"></span> Checking Docker...
+          <span class="status-dot" aria-hidden="true"></span><span>Docker: Checking...</span>
         </div>
         <div class="status-pill" id="gemini-status-pill">
-          <span class="status-dot"></span> Checking Gemini...
+          <span class="status-dot" aria-hidden="true"></span><span>Gemini: Checking...</span>
         </div>
-        <button class="btn-secondary" id="btn-reset" title="Clear Run History">Reset Runs</button>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <button class="btn-secondary btn-sm" id="btn-reset" type="button">
+          <span class="icon-slot" data-icon="refreshCw" data-icon-class="icon icon-sm" aria-hidden="true"></span>
+          <span>Reset Runs</span>
+        </button>
       </div>
     </header>
+  </div>
 
+  <div class="container">
     <!-- Mode Selector Tabs -->
-    <div class="mode-tabs-wrapper">
-      <button class="mode-tab active" id="tab-repo-mode" type="button">
-        <span class="tab-icon">📁</span>
+    <nav class="mode-tabs-wrapper" role="tablist" aria-label="Workspace mode">
+      <button class="mode-tab active" id="tab-repo-mode" type="button" role="tab" aria-selected="true" tabindex="0">
+        <span class="tab-icon icon-slot" data-icon="folder" data-icon-class="icon icon-md" aria-hidden="true"></span>
         <span class="tab-title">Repository-First Analysis</span>
         <span class="tab-badge live">PRIMARY</span>
       </button>
-      <button class="mode-tab" id="tab-demo-mode" type="button">
-        <span class="tab-icon">🧪</span>
+      <button class="mode-tab" id="tab-demo-mode" type="button" role="tab" aria-selected="false" tabindex="-1">
+        <span class="tab-icon icon-slot" data-icon="flask" data-icon-class="icon icon-md" aria-hidden="true"></span>
         <span class="tab-title">Demonstration Scenarios</span>
         <span class="tab-badge mock">OFFLINE DEMO</span>
       </button>
-    </div>
+    </nav>
 
     <!-- 1. Primary Repository-First Control Console -->
-    <section class="control-strip glass-panel" id="panel-repo-first" aria-labelledby="repo-heading">
+    <section class="control-strip panel" id="panel-repo-first" role="tabpanel" aria-labelledby="tab-repo-mode">
       <div class="control-title-row">
         <div>
           <h2 id="repo-heading">Target Repository &amp; Execution Configuration</h2>
-          <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">
+          <p class="control-subtitle">
             Inspect a local repository, provision an ephemeral workspace copy, and run isolated analysis &amp; self-healing.
           </p>
         </div>
         <div class="provider-toggle-group">
-          <span class="toggle-label">AI Engine Mode:</span>
-          <div class="toggle-switch-wrapper" role="radiogroup" aria-label="AI Engine Mode">
-            <button class="toggle-btn active" id="toggle-repo-mock" role="radio" aria-checked="true">Deterministic Mock (Offline Safe)</button>
-            <button class="toggle-btn" id="toggle-repo-gemini" role="radio" aria-checked="false">Live Gemini API</button>
-            <button class="toggle-btn" id="toggle-repo-claude" role="radio" aria-checked="false">Live Claude API</button>
+          <div class="provider-toggle-row">
+            <span class="toggle-label">AI Engine Mode:</span>
+            <div class="toggle-switch-wrapper" role="radiogroup" aria-label="AI Engine Mode">
+              <button class="toggle-btn active" id="toggle-repo-mock" type="button" role="radio" aria-checked="true" tabindex="0">Deterministic Mock (Offline Safe)</button>
+              <button class="toggle-btn" id="toggle-repo-gemini" type="button" role="radio" aria-checked="false" tabindex="-1">Live Gemini API</button>
+              <button class="toggle-btn" id="toggle-repo-claude" type="button" role="radio" aria-checked="false" tabindex="-1">Live Claude API</button>
+            </div>
           </div>
+          <div class="engine-status-note" id="engine-status-repo" role="status" aria-live="polite">Active: Deterministic Mock (Offline safe)</div>
         </div>
       </div>
 
       <!-- Repo Path Input & Inspection Bar -->
       <div class="repo-selection-bar">
+        <label for="input-repo-path" class="visually-hidden">Target repository path</label>
         <div class="repo-input-wrapper">
-          <span class="input-icon">📂</span>
+          <span class="input-icon icon-slot" data-icon="folder" data-icon-class="icon icon-md" aria-hidden="true"></span>
           <input
             type="text"
             id="input-repo-path"
@@ -81,7 +95,10 @@
             autocomplete="off"
             spellcheck="false"
           />
-          <button class="btn-secondary" id="btn-inspect-repo" type="button">🔍 Inspect Repository</button>
+          <button class="btn-secondary btn-sm" id="btn-inspect-repo" type="button">
+            <span class="icon-slot" data-icon="search" data-icon-class="icon icon-sm" aria-hidden="true"></span>
+            <span>Inspect Repository</span>
+          </button>
         </div>
       </div>
 
@@ -89,11 +106,23 @@
       <div class="repo-identity-card" id="repo-identity-card">
         <div class="repo-meta-row">
           <div class="meta-pill-group">
-            <span class="repo-meta-pill branch" id="pill-branch">🌿 Branch: <strong id="val-branch">detecting...</strong></span>
-            <span class="repo-meta-pill commit" id="pill-commit">🔖 Commit: <strong id="val-commit">detecting...</strong></span>
+            <span class="repo-meta-pill branch" id="pill-branch">
+              <span class="icon-slot" data-icon="gitBranch" data-icon-class="icon icon-sm" aria-hidden="true"></span>
+              <span>Branch: <strong id="val-branch">detecting...</strong></span>
+            </span>
+            <span class="repo-meta-pill commit" id="pill-commit">
+              <span class="icon-slot" data-icon="gitCommit" data-icon-class="icon icon-sm" aria-hidden="true"></span>
+              <span>Commit: <strong id="val-commit">detecting...</strong></span>
+            </span>
             <span class="repo-meta-pill status" id="pill-clean">Working Tree: <strong id="val-clean">detecting...</strong></span>
-            <span class="repo-meta-pill remote" id="pill-remote">🔗 Remote: <strong id="val-remote">local only</strong></span>
-            <span class="repo-meta-pill isolation" id="pill-isolation">🛡️ Isolation: <strong>Disposable Workspace (Zero Host Mutation)</strong></span>
+            <span class="repo-meta-pill remote" id="pill-remote">
+              <span class="icon-slot" data-icon="link" data-icon-class="icon icon-sm" aria-hidden="true"></span>
+              <span>Remote: <strong id="val-remote">local only</strong></span>
+            </span>
+            <span class="repo-meta-pill isolation" id="pill-isolation">
+              <span class="icon-slot" data-icon="shieldCheck" data-icon-class="icon icon-sm" aria-hidden="true"></span>
+              <span>Isolation: <strong>Disposable Workspace (Zero Host Mutation)</strong></span>
+            </span>
           </div>
         </div>
         <div class="repo-details-row">
@@ -101,23 +130,30 @@
             <span class="tags-label">Detected Manifests &amp; Test Suites:</span>
             <span id="repo-detected-tags"><span class="repo-tag">Scanning...</span></span>
           </div>
-          <div id="repo-validation-feedback" class="repo-validation-feedback"></div>
+          <div id="repo-validation-feedback" class="repo-validation-feedback" role="status" aria-live="polite"></div>
         </div>
       </div>
 
       <!-- Draft PR Delivery Settings (Opt-in) -->
-      <div class="repo-delivery-settings" style="margin-top:12px;padding:12px 16px;background:rgba(0,0,0,0.25);border:1px solid var(--border-subtle);border-radius:var(--radius-md);">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text-primary);">
-            <input type="checkbox" id="chk-enable-pr" style="accent-color:var(--brand-primary);width:16px;height:16px;cursor:pointer;">
-            <span>Enable Verified Draft PR Delivery <span class="tab-badge mock" style="font-size:10px;padding:1px 6px;">OPT-IN</span></span>
+      <div class="repo-delivery-settings">
+        <div class="repo-delivery-row">
+          <label class="delivery-checkbox-label" for="chk-enable-pr">
+            <input type="checkbox" id="chk-enable-pr" class="delivery-checkbox">
+            <span>Enable Verified Draft PR Delivery <span class="tab-badge mock">OPT-IN</span></span>
           </label>
-          <div id="delivery-token-wrapper" style="display:flex;align-items:center;gap:8px;font-size:12px;">
-            <span style="color:var(--text-muted);">GitHub Token:</span>
-            <input type="password" id="input-github-token" placeholder="ghp_... (or env GITHUB_TOKEN)" autocomplete="off" spellcheck="false" style="padding:4px 10px;border-radius:6px;border:1px solid var(--border-subtle);background:rgba(15,23,42,0.8);color:#fff;font-family:var(--font-mono);font-size:11px;width:240px;">
+          <div id="delivery-token-wrapper" class="delivery-token-group">
+            <label for="input-github-token" class="delivery-token-label">GitHub Token:</label>
+            <input
+              type="password"
+              id="input-github-token"
+              class="delivery-token-input"
+              placeholder="ghp_... (or env GITHUB_TOKEN)"
+              autocomplete="off"
+              spellcheck="false"
+            />
           </div>
         </div>
-        <p style="font-size:11px;color:var(--text-muted);margin-top:6px;">
+        <p class="delivery-hint">
           Kept disabled by default. When enabled and verified, ACID AI creates a dedicated repair branch and opens a reviewable Draft Pull Request. Token is kept in-memory and never logged or included in AI prompts.
         </p>
       </div>
@@ -126,14 +162,13 @@
       <div class="repo-action-bar">
         <div class="action-btn-group">
           <button class="btn-primary-action" id="btn-run-analysis" type="button">
-            <span class="btn-glow"></span>
-            <span class="btn-icon">⚡</span>
+            <span class="btn-icon icon-slot" data-icon="zap" data-icon-class="icon icon-md" aria-hidden="true"></span>
             <span class="btn-text">Run Analysis &amp; Repair</span>
           </button>
         </div>
         <div class="run-status-area" id="run-status-area">
-          <div class="run-status-card" id="run-status-card">
-            <div class="run-status-indicator idle" id="run-status-dot"></div>
+          <div class="run-status-card" id="run-status-card" role="status" aria-live="polite">
+            <div class="run-status-indicator idle" id="run-status-dot" aria-hidden="true"></div>
             <div class="run-status-details">
               <div class="run-status-title" id="run-status-title">Status: Ready for Analysis</div>
               <div class="run-status-subtitle" id="run-status-subtitle">Select repository and click Run Analysis &amp; Repair</div>
@@ -149,32 +184,47 @@
       </div>
     </section>
 
-    <!-- 2. Demonstration Scenarios Panel (Separated Demonstration Mode) -->
-    <section class="control-strip glass-panel hidden" id="panel-demo-mode" aria-labelledby="scenario-heading">
+    <!-- 2. Demonstration Scenarios Panel (Refined Horizontal Strip) -->
+    <section class="control-strip panel hidden" id="panel-demo-mode" role="tabpanel" aria-labelledby="tab-demo-mode" hidden>
       <div class="control-title-row">
         <div>
           <h2 id="scenario-heading">Select Reproducible Demonstration Scenario</h2>
-          <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">
-            Offline demonstration mode: Reproduce failure triage across 6 canned scenarios with zero API spend.
+          <p class="control-subtitle">
+            Reproduce failure triage across 6 canned scenarios with zero API spend or live Gemini inference.
           </p>
         </div>
         <div class="provider-toggle-group">
-          <span class="toggle-label">AI Engine Mode:</span>
-          <div class="toggle-switch-wrapper" role="radiogroup" aria-label="Demo Engine Mode">
-            <button class="toggle-btn active" id="toggle-mock" role="radio" aria-checked="true">Deterministic Mock (Offline Safe)</button>
-            <button class="toggle-btn" id="toggle-gemini" role="radio" aria-checked="false">Live Gemini API</button>
-            <button class="toggle-btn" id="toggle-claude" role="radio" aria-checked="false">Live Claude API</button>
+          <div class="provider-toggle-row">
+            <span class="toggle-label">AI Engine Mode:</span>
+            <div class="toggle-switch-wrapper" role="radiogroup" aria-label="Demo Engine Mode">
+              <button class="toggle-btn active" id="toggle-mock" type="button" role="radio" aria-checked="true" tabindex="0">Deterministic Mock (Offline Safe)</button>
+              <button class="toggle-btn" id="toggle-gemini" type="button" role="radio" aria-checked="false" tabindex="-1">Live Gemini API</button>
+              <button class="toggle-btn" id="toggle-claude" type="button" role="radio" aria-checked="false" tabindex="-1">Live Claude API</button>
+            </div>
           </div>
+          <div class="engine-status-note" id="engine-status-demo" role="status" aria-live="polite">Active: Deterministic Mock (Offline safe)</div>
+        </div>
+        <div class="demo-status-bar" id="demo-run-status" role="status" aria-live="polite">
+          <span class="status-dot" id="demo-run-status-dot" aria-hidden="true"></span>
+          <span class="demo-status-title" id="demo-run-status-title">Select a scenario below to execute</span>
+          <span class="demo-status-meta" id="demo-run-status-meta"></span>
         </div>
       </div>
 
-      <div class="scenarios-grid" id="scenarios-container">
-        <!-- Injected via app.js -->
+      <!-- Mobile Dropdown Selector -->
+      <div class="scenario-mobile-select-wrap">
+        <label for="scenario-select-mobile" class="visually-hidden">Select scenario</label>
+        <select id="scenario-select-mobile" class="scenario-mobile-select"></select>
+      </div>
+
+      <!-- Horizontal Scenario Navigation Strip -->
+      <div class="scenarios-strip" id="scenarios-container" role="region" aria-label="Demonstration Scenarios">
+        <!-- Injected via scenarioNav.js -->
       </div>
     </section>
 
     <!-- 5-Stage Orchestration Stepper -->
-    <section class="stepper-container glass-panel" aria-label="Pipeline Progress Stepper">
+    <section class="stepper-container panel" aria-label="Pipeline Progress Stepper">
       <div class="stepper">
         <div class="step-node active" id="step-node-1">
           <div class="step-circle">1</div>
@@ -199,19 +249,22 @@
       </div>
     </section>
 
-    <!-- Main Workspace -->
-    <main class="main-workspace">
+    <!-- Main Two-Pane Workbench (~46% / ~54%) -->
+    <main class="main-workspace" id="main-workbench">
       <!-- Left Column: Pipeline Stages & Terminal Console -->
-      <section class="left-column">
+      <section class="left-column" aria-label="Pipeline telemetry and logs">
         <!-- Pipeline Stage Indicators -->
-        <div class="glass-panel">
+        <div class="panel">
           <div class="card-header">
-            <h3><span>📊</span> Pipeline Stages Overview</h3>
-            <span style="font-size:11px;color:var(--text-muted);">Real Exit Code Signals</span>
+            <h3>
+              <span class="icon-slot" data-icon="activity" data-icon-class="icon icon-md" aria-hidden="true"></span>
+              <span>Pipeline Stages Overview</span>
+            </h3>
+            <span class="card-header-meta">Real Exit Code Signals</span>
           </div>
           <div class="card-body">
             <div class="stage-pills-row" id="stage-pills">
-              <!-- Injected via app.js -->
+              <!-- Injected via workspaceBridge.js -->
             </div>
           </div>
         </div>
@@ -219,25 +272,49 @@
         <!-- Terminal Logs Console -->
         <div class="terminal-card">
           <div class="terminal-header">
-            <div class="terminal-dots">
-              <span class="terminal-dot dot-red"></span>
-              <span class="terminal-dot dot-yellow"></span>
-              <span class="terminal-dot dot-green"></span>
+            <div class="terminal-title-group">
+              <span class="icon-slot" data-icon="terminal" data-icon-class="icon icon-sm" aria-hidden="true"></span>
+              <div class="terminal-title">ci-console-output.log</div>
             </div>
-            <div class="terminal-title">ci-console-output.log</div>
-            <button class="btn-secondary" style="padding:3px 10px;font-size:11px;" onclick="navigator.clipboard.writeText(document.getElementById('terminal-logs').innerText)">Copy</button>
+            <div class="terminal-header-actions">
+              <div class="log-filter-group">
+                <label for="input-log-filter" class="visually-hidden">Filter CI logs</label>
+                <input
+                  type="search"
+                  id="input-log-filter"
+                  class="log-filter-input"
+                  placeholder="Filter logs..."
+                  autocomplete="off"
+                  spellcheck="false"
+                >
+                <span class="log-filter-count" id="log-filter-count" aria-live="polite"></span>
+              </div>
+              <span class="terminal-copy-status" id="logs-copy-feedback" role="status" aria-live="polite"></span>
+              <button
+                class="btn-secondary btn-sm"
+                id="btn-copy-logs"
+                type="button"
+                aria-label="Copy CI console output"
+              >
+                <span class="icon-slot" data-icon="copy" data-icon-class="icon icon-sm" aria-hidden="true"></span>
+                <span>Copy</span>
+              </button>
+            </div>
           </div>
-          <pre class="terminal-body" id="terminal-logs">Select a scenario to view real-time log ingestion and failure classification...</pre>
+          <pre class="terminal-body" id="terminal-logs" tabindex="0" role="region" aria-label="CI console output log">Select a scenario to view real-time log ingestion and failure classification...</pre>
         </div>
       </section>
 
       <!-- Right Column: AI Triage, Diff Review, Safety & Delivery -->
-      <section class="right-column">
+      <section class="right-column" aria-label="Diagnosis, patch review, and verification">
         <!-- Autonomous Repair & Retry Progress Card -->
-        <div class="glass-panel" id="card-attempts">
+        <div class="panel" id="card-attempts">
           <div class="card-header">
-            <h3><span>🔄</span> Autonomous Repair Loop</h3>
-            <span class="badge-pill" id="badge-final-status" style="background:rgba(99,102,241,0.15);color:#818cf8;border:1px solid rgba(99,102,241,0.3)">AWAITING RUN</span>
+            <h3>
+              <span class="icon-slot" data-icon="refreshCw" data-icon-class="icon icon-md" aria-hidden="true"></span>
+              <span>Autonomous Repair Loop</span>
+            </h3>
+            <span class="badge-pill" id="badge-final-status">AWAITING RUN</span>
           </div>
           <div class="card-body">
             <div class="attempts-summary-grid" id="attempts-summary-grid">
@@ -245,64 +322,77 @@
               <div class="meta-box"><span class="meta-box-label">Attempts Used</span><div class="meta-box-val" id="val-loop-attempts-count">0 / 3</div></div>
               <div class="meta-box"><span class="meta-box-label">Verified Patches</span><div class="meta-box-val" id="val-loop-verified-patches">0</div></div>
             </div>
-            <div class="stop-reason-box" id="stop-reason-box" style="margin-top:10px;padding:8px 12px;background:rgba(0,0,0,0.25);border-radius:6px;font-size:12px;color:var(--text-secondary);display:none;">
+            <div class="stop-reason-box" id="stop-reason-box">
               <strong>Stop / Exit Reason:</strong> <span id="val-stop-reason">-</span>
             </div>
-            <div class="attempts-timeline" id="attempts-timeline" style="margin-top:12px;">
-              <!-- Injected via app.js -->
+            <div class="attempts-timeline" id="attempts-timeline">
+              <!-- Injected via workspaceBridge.js -->
             </div>
           </div>
         </div>
 
         <!-- AI Diagnosis Card -->
-        <div class="glass-panel" id="card-diagnosis">
+        <div class="panel" id="card-diagnosis">
           <div class="card-header">
-            <h3><span>🧠</span> Root Cause Diagnosis</h3>
-            <span class="badge-pill" id="ai-provider-badge" style="background:rgba(99,102,241,0.15);color:#818cf8;border:1px solid rgba(99,102,241,0.3)">Deterministic Mock</span>
+            <h3>
+              <span class="icon-slot" data-icon="cpu" data-icon-class="icon icon-md" aria-hidden="true"></span>
+              <span>Root Cause Diagnosis</span>
+            </h3>
+            <span class="badge-pill" id="ai-provider-badge">Deterministic Mock</span>
           </div>
           <div class="card-body">
             <div class="diagnosis-meta-grid" id="diagnosis-meta">
-              <!-- Injected via app.js -->
+              <!-- Injected via workspaceBridge.js -->
             </div>
             <div class="diagnosis-root-cause" id="diagnosis-root-cause">
               Awaiting scenario execution...
             </div>
-            <h4 style="font-size:12px;text-transform:uppercase;color:var(--text-muted);font-weight:600;margin-bottom:8px;">Remediation Recommendations:</h4>
+            <h4 class="section-subhead">Remediation Recommendations:</h4>
             <div id="diagnosis-fixes">
-              <!-- Injected via app.js -->
+              <!-- Injected via workspaceBridge.js -->
             </div>
-            <div style="margin-top:12px;font-size:11px;color:var(--text-muted);">
-              <strong>Cited Log Evidence:</strong>
-              <code style="display:block;margin-top:4px;padding:6px 10px;background:rgba(0,0,0,0.3);border-radius:4px;color:#cbd5e1;font-family:var(--font-mono);" id="diagnosis-evidence">None</code>
-            </div>
+            <details class="evidence-details" open>
+              <summary class="evidence-summary">Cited Log Evidence</summary>
+              <code class="evidence-code" id="diagnosis-evidence">None</code>
+            </details>
           </div>
         </div>
 
         <!-- Patch Diff Reviewer Card -->
-        <div class="glass-panel" id="card-patch">
+        <div class="panel" id="card-patch">
           <div class="card-header">
-            <h3><span>🛠️</span> Candidate Patch Diff</h3>
-            <span style="font-size:12px;color:var(--text-muted);">Target: <span id="patch-files-list" style="color:#fff;font-family:var(--font-mono);">None</span></span>
+            <h3>
+              <span class="icon-slot" data-icon="fileDiff" data-icon-class="icon icon-md" aria-hidden="true"></span>
+              <span>Candidate Patch Diff</span>
+              <span class="badge-pill neutral" id="patch-state-badge">PROPOSED</span>
+            </h3>
+            <div class="patch-header-right">
+              <span class="diff-stats-pill" id="patch-diff-stats" aria-label="Diff line statistics"></span>
+              <span class="patch-target-meta">Target: <span id="patch-files-list" class="patch-target-files">None</span></span>
+            </div>
           </div>
           <div class="card-body">
-            <div class="diff-container" id="patch-diff">
+            <div class="diff-container" id="patch-diff" tabindex="0" role="region" aria-label="Candidate patch diff">
               // Awaiting patch generation...
             </div>
             <div class="policy-checklist" id="patch-policy-checks">
-              <!-- Injected via app.js -->
+              <!-- Injected via workspaceBridge.js -->
             </div>
           </div>
         </div>
 
         <!-- Safety & Isolated Verification Card -->
-        <div class="glass-panel" id="card-verification">
+        <div class="panel" id="card-verification">
           <div class="card-header">
-            <h3><span>🔬</span> Safety & Isolated Verification</h3>
+            <h3>
+              <span class="icon-slot" data-icon="shieldCheck" data-icon-class="icon icon-md" aria-hidden="true"></span>
+              <span>Safety &amp; Isolated Verification</span>
+            </h3>
             <span class="badge-pill blocked" id="verif-status-badge">BLOCKED</span>
           </div>
           <div class="card-body">
             <div class="safety-alert blocked" id="verif-alert">
-              <div class="alert-icon">⚠️</div>
+              <div class="alert-icon icon-slot" data-icon="shieldAlert" data-icon-class="icon icon-lg" aria-hidden="true"></div>
               <div class="alert-text">
                 <h4>Fail-Closed Protection Active</h4>
                 <p>Candidate code execution was strictly refused on the host runner. Missing enforceable container isolation.</p>
@@ -312,14 +402,17 @@
         </div>
 
         <!-- Repair Delivery Card -->
-        <div class="glass-panel" id="card-delivery">
+        <div class="panel" id="card-delivery">
           <div class="card-header">
-            <h3><span>🚀</span> Repair Pull Request Delivery</h3>
+            <h3>
+              <span class="icon-slot" data-icon="gitPullRequest" data-icon-class="icon icon-md" aria-hidden="true"></span>
+              <span>Repair Pull Request Delivery</span>
+            </h3>
             <span class="badge-pill blocked" id="pub-status-badge">BLOCKED</span>
           </div>
           <div class="card-body">
             <div class="safety-alert blocked" id="pub-alert">
-              <div class="alert-icon">🔒</div>
+              <div class="alert-icon icon-slot" data-icon="lock" data-icon-class="icon icon-lg" aria-hidden="true"></div>
               <div class="alert-text">
                 <h4>Publication Gate Enforced</h4>
                 <p>PR publishing strictly blocked: Verification did not report VERIFIED_SUCCESS. Unverified candidate code is never proposed as a pull request.</p>
@@ -328,58 +421,72 @@
           </div>
         </div>
 
-        <!-- Final Run Report Card (Phase 5 & QA Fix 2) -->
-        <div class="glass-panel" id="card-final-report">
+        <!-- Final Run Report Card -->
+        <div class="panel" id="card-final-report">
           <div class="card-header">
-            <h3><span>📑</span> Verified Final Report</h3>
-            <span class="badge-pill" id="report-outcome-badge" style="background:rgba(99,102,241,0.15);color:#818cf8;border:1px solid rgba(99,102,241,0.3)">AWAITING RUN</span>
+            <h3>
+              <span class="icon-slot" data-icon="fileText" data-icon-class="icon icon-md" aria-hidden="true"></span>
+              <span>Verified Final Report</span>
+            </h3>
+            <span class="badge-pill neutral" id="report-outcome-badge">AWAITING RUN</span>
           </div>
-          <div class="card-body">
+          <div class="card-body report-card-body">
             <!-- Level 1: Plain-English Run Summary -->
-            <div class="plain-english-summary-box" id="report-plain-summary-box" style="margin-bottom:14px;padding:12px 16px;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.25);border-radius:8px;">
-              <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-                <span style="font-size:16px;">💡</span>
-                <h4 style="margin:0;font-size:13px;font-weight:700;color:#c7d2fe;text-transform:uppercase;letter-spacing:0.5px;">Plain-English Run Summary</h4>
+            <section class="report-section plain-english-summary-box" id="report-plain-summary-box" aria-labelledby="report-summary-heading">
+              <div class="summary-box-header">
+                <span class="icon-slot" data-icon="sparkles" data-icon-class="icon icon-sm" aria-hidden="true"></span>
+                <h4 id="report-summary-heading">Plain-English Run Summary</h4>
               </div>
-              <div id="report-summary-content" style="font-size:12px;line-height:1.6;color:var(--text-secondary);">
-                <p style="margin:0 0 6px 0;" id="summary-outcome"><strong>Outcome:</strong> <span>Awaiting run...</span></p>
-                <p style="margin:0 0 6px 0;" id="summary-what"><strong>What Happened:</strong> <span>-</span></p>
-                <p style="margin:0 0 6px 0;" id="summary-why"><strong>Why It Happened:</strong> <span>-</span></p>
-                <p style="margin:0 0 6px 0;" id="summary-attempted"><strong>What ACID AI Attempted:</strong> <span>-</span></p>
-                <p style="margin:0 0 6px 0;" id="summary-worked"><strong>Did the Repair Work:</strong> <span>-</span></p>
-                <p style="margin:0 0 6px 0;" id="summary-stopped"><strong>Why ACID AI Stopped:</strong> <span>-</span></p>
-                <p style="margin:0 0 6px 0;" id="summary-next"><strong>What to Do Next:</strong> <span>-</span></p>
-                <p style="margin:0;" id="summary-pub"><strong>Publication Status:</strong> <span>-</span></p>
-              </div>
-            </div>
+              <dl id="report-summary-content" class="summary-dl">
+                <div class="summary-row" id="summary-outcome"><dt>Outcome</dt><dd>Awaiting run...</dd></div>
+                <div class="summary-row" id="summary-what"><dt>What Happened</dt><dd>-</dd></div>
+                <div class="summary-row" id="summary-why"><dt>Why It Happened</dt><dd>-</dd></div>
+                <div class="summary-row" id="summary-attempted"><dt>What Was Attempted</dt><dd>-</dd></div>
+                <div class="summary-row" id="summary-worked"><dt>What Worked</dt><dd>-</dd></div>
+                <div class="summary-row" id="summary-stopped"><dt>Why Execution Stopped</dt><dd>-</dd></div>
+                <div class="summary-row" id="summary-next"><dt>Recommended Next Steps</dt><dd>-</dd></div>
+                <div class="summary-row" id="summary-pub"><dt>Publication Status</dt><dd>-</dd></div>
+              </dl>
+            </section>
 
             <!-- Level 2: Technical Overview -->
-            <div class="report-overview-grid" id="report-overview-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:10px;">
-              <div class="meta-box"><span class="meta-box-label">Run ID</span><div class="meta-box-val" id="report-val-run-id">None</div></div>
-              <div class="meta-box"><span class="meta-box-label">Overall Outcome</span><div class="meta-box-val" id="report-val-outcome">-</div></div>
-              <div class="meta-box"><span class="meta-box-label">Attempts / Budget</span><div class="meta-box-val" id="report-val-attempts">0</div></div>
-              <div class="meta-box"><span class="meta-box-label">Delivery Outcome</span><div class="meta-box-val" id="report-val-delivery">Disabled</div></div>
-            </div>
+            <section class="report-section" aria-labelledby="report-tech-heading">
+              <h4 class="section-subhead" id="report-tech-heading">Technical Overview</h4>
+              <div class="report-overview-grid" id="report-overview-grid">
+                <div class="meta-box"><span class="meta-box-label">Run ID</span><div class="meta-box-val is-mono" id="report-val-run-id">None</div></div>
+                <div class="meta-box"><span class="meta-box-label">Final Outcome</span><div class="meta-box-val" id="report-val-outcome">-</div></div>
+                <div class="meta-box"><span class="meta-box-label">Attempts / Budget</span><div class="meta-box-val tabular-nums" id="report-val-attempts">0</div></div>
+                <div class="meta-box"><span class="meta-box-label">Delivery Status</span><div class="meta-box-val" id="report-val-delivery">Disabled</div></div>
+              </div>
+            </section>
 
             <!-- Scope & Truthfulness Disclaimer -->
-            <div class="report-scope-box" id="report-scope-box" style="margin-top:12px;padding:10px 14px;background:rgba(15,23,42,0.6);border-left:3px solid var(--brand-primary);border-radius:4px;font-size:12px;color:var(--text-secondary);line-height:1.5;">
-              <strong style="color:var(--text-primary);">Verification Scope:</strong> <span id="report-val-scope">Awaiting run completion to render evidence-based verification scope statement.</span>
-            </div>
+            <section class="report-scope-box" id="report-scope-box" aria-label="Verification Scope">
+              <div class="report-scope-label">Verification Scope</div>
+              <p id="report-val-scope">Awaiting run completion to render evidence-based verification scope statement.</p>
+            </section>
 
-            <!-- Actions Row: View Report, Download PDF, Export Markdown, Export JSON -->
-            <div class="report-actions-row" style="margin-top:14px;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
-              <button class="btn-secondary" id="btn-view-report" type="button" disabled style="padding:6px 14px;font-size:12px;">
-                <span>📄</span> View Full Report
-              </button>
-              <button class="btn-secondary" id="btn-export-pdf" type="button" disabled style="padding:6px 14px;font-size:12px;">
-                <span>📥</span> Download Report (PDF)
-              </button>
-              <button class="btn-secondary" id="btn-export-markdown" type="button" disabled style="padding:6px 14px;font-size:12px;">
-                <span>⬇️</span> Export Markdown
-              </button>
-              <button class="btn-secondary" id="btn-export-json" type="button" disabled style="padding:6px 14px;font-size:12px;">
-                <span>⬇️</span> Export JSON
-              </button>
+            <!-- Actions Row: View Report, Export PDF, Export Markdown, Export JSON -->
+            <div class="report-actions-footer">
+              <div class="inline-feedback" id="report-export-feedback" role="status" aria-live="polite" hidden></div>
+              <div class="report-actions-row">
+                <button class="btn-primary-action btn-sm" id="btn-view-report" type="button" disabled>
+                  <span class="icon-slot" data-icon="fileText" data-icon-class="icon icon-sm" aria-hidden="true"></span>
+                  <span>View Full Report</span>
+                </button>
+                <button class="btn-secondary btn-sm" id="btn-export-pdf" type="button" disabled>
+                  <span class="icon-slot" data-icon="download" data-icon-class="icon icon-sm" aria-hidden="true"></span>
+                  <span>Export PDF</span>
+                </button>
+                <button class="btn-secondary btn-sm" id="btn-export-markdown" type="button" disabled>
+                  <span class="icon-slot" data-icon="download" data-icon-class="icon icon-sm" aria-hidden="true"></span>
+                  <span>Export Markdown</span>
+                </button>
+                <button class="btn-secondary btn-sm" id="btn-export-json" type="button" disabled>
+                  <span class="icon-slot" data-icon="download" data-icon-class="icon icon-sm" aria-hidden="true"></span>
+                  <span>Export JSON</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -387,54 +494,97 @@
     </main>
 
     <!-- Run History Table -->
-    <section class="history-section glass-panel">
-      <div class="card-header" style="border:none;padding:0 0 12px 0;">
-        <h3><span>🕒</span> Presentation Run History</h3>
-        <span style="font-size:12px;color:var(--text-muted);">Truthful Local Session Log</span>
+    <section class="history-section panel" aria-labelledby="history-heading">
+      <div class="card-header card-header-plain">
+        <h3 id="history-heading">
+          <span class="icon-slot" data-icon="clock" data-icon-class="icon icon-md" aria-hidden="true"></span>
+          <span>Presentation Run History</span>
+        </h3>
+        <span class="card-header-meta">Session log — select a Run ID to open its report</span>
       </div>
-      <table class="history-table">
-        <thead>
-          <tr>
-            <th>Run ID</th>
-            <th>Target / Scenario</th>
-            <th>Mode</th>
-            <th>Pipeline Status</th>
-            <th>Verification Status</th>
-            <th>Timestamp</th>
-          </tr>
-        </thead>
-        <tbody id="history-tbody">
-          <!-- Injected via app.js -->
-        </tbody>
-      </table>
+      <div class="inline-feedback" id="history-feedback" role="status" aria-live="polite" hidden></div>
+      <div class="history-table-wrapper" tabindex="0" role="region" aria-labelledby="history-heading">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th scope="col">Run ID</th>
+              <th scope="col">Target / Scenario</th>
+              <th scope="col">Mode</th>
+              <th scope="col">Pipeline Status</th>
+              <th scope="col">Verification Status</th>
+              <th scope="col">Timestamp</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <!-- Injected via historyTable.js -->
+          </tbody>
+        </table>
+      </div>
     </section>
   </div>
 
-  <!-- Modal Dialog for Viewing Full Final Report -->
-  <div class="modal-overlay hidden" id="modal-report-overlay">
-    <div class="modal-container glass-panel">
-      <div class="modal-header">
-        <div class="modal-title" style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:18px;">📑</span>
-          <h3 id="modal-report-title" style="font-size:16px;font-weight:700;">Final Run Report</h3>
-        </div>
-        <div class="modal-actions" style="display:flex;gap:8px;">
-          <button class="btn-secondary" id="btn-modal-pdf" style="padding:4px 12px;font-size:11px;">Download PDF</button>
-          <button class="btn-secondary" id="btn-modal-copy" style="padding:4px 12px;font-size:11px;">Copy Markdown</button>
-          <button class="btn-secondary" id="btn-modal-close" style="padding:4px 12px;font-size:11px;">✕ Close</button>
-        </div>
+  <!-- Native Modal Dialog for Viewing Full Final Report -->
+  <dialog class="report-dialog" id="modal-report-overlay" closedby="any" aria-labelledby="modal-report-title">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span class="icon-slot" data-icon="fileText" data-icon-class="icon icon-md" aria-hidden="true"></span>
+        <h1 id="modal-report-title">Final Run Report</h1>
+        <span class="badge-pill neutral" id="modal-outcome-badge">REPORT</span>
       </div>
-      <div class="modal-body" style="padding:16px;overflow-y:auto;max-height:calc(85vh - 70px);">
-        <!-- Plain English Summary in Modal -->
-        <div class="modal-summary-box" id="modal-summary-box" style="margin-bottom:12px;padding:12px 16px;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.25);border-radius:8px;font-size:12px;line-height:1.6;color:var(--text-secondary);display:none;">
-          <h4 style="margin:0 0 6px 0;font-size:12px;font-weight:700;color:#c7d2fe;text-transform:uppercase;">Plain-English Summary</h4>
-          <div id="modal-summary-content"></div>
-        </div>
-        <pre class="report-markdown-pre" id="modal-report-content" style="white-space:pre-wrap;font-family:var(--font-mono);font-size:12px;color:#e2e8f0;background:rgba(0,0,0,0.3);padding:14px;border-radius:6px;line-height:1.6;">Loading report...</pre>
+      <div class="modal-actions">
+        <button class="btn-secondary btn-sm" id="btn-modal-pdf" type="button">
+          <span class="icon-slot" data-icon="download" data-icon-class="icon icon-sm" aria-hidden="true"></span>
+          <span>Export PDF</span>
+        </button>
+        <button class="btn-secondary btn-sm" id="btn-modal-copy" type="button">
+          <span class="icon-slot" data-icon="copy" data-icon-class="icon icon-sm" aria-hidden="true"></span>
+          <span>Copy Markdown</span>
+        </button>
+        <button class="btn-secondary btn-sm" id="btn-modal-close" type="button" autofocus>
+          <span class="icon-slot" data-icon="x" data-icon-class="icon icon-sm" aria-hidden="true"></span>
+          <span>Close</span>
+        </button>
       </div>
     </div>
-  </div>
+    <div class="inline-feedback modal-feedback-bar" id="modal-feedback" role="status" aria-live="polite" hidden></div>
+    <div class="modal-body">
+      <!-- Plain-English Summary in Modal -->
+      <section class="modal-summary-box" id="modal-summary-box" aria-labelledby="modal-summary-heading">
+        <h2 id="modal-summary-heading">Plain-English Summary</h2>
+        <div id="modal-summary-content"></div>
+      </section>
 
-  <script src="/static/app.js"></script>
+      <!-- Technical Overview Grid -->
+      <section class="modal-tech-section" aria-labelledby="modal-tech-heading">
+        <h2 class="section-subhead" id="modal-tech-heading">Technical Metadata</h2>
+        <div class="modal-tech-grid" id="modal-tech-overview"></div>
+      </section>
+
+      <!-- Complete Markdown Report -->
+      <section class="modal-markdown-section" aria-labelledby="modal-md-heading">
+        <h2 class="section-subhead" id="modal-md-heading">Full Report (Markdown)</h2>
+        <pre class="report-markdown-pre" id="modal-report-content">Loading report...</pre>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- Native Confirmation Dialog for Resetting Session Runs -->
+  <dialog class="confirm-dialog" id="modal-confirm-reset" closedby="any" aria-labelledby="confirm-reset-title">
+    <div class="confirm-dialog-header">
+      <h2 id="confirm-reset-title">Clear Session Runs</h2>
+    </div>
+    <p class="confirm-dialog-body">
+      Clear all recorded presentation runs from memory and disk for this session? This removes run history and exported report state from the dashboard.
+    </p>
+    <div class="confirm-dialog-actions">
+      <button class="btn-secondary btn-sm" id="btn-reset-cancel" type="button" autofocus>Cancel</button>
+      <button class="btn-danger btn-sm" id="btn-reset-confirm" type="button">Clear Runs</button>
+    </div>
+  </dialog>
+
+  <!-- Non-Intrusive Toast Notification Region -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-relevant="additions removals"></div>
+
+  <script type="module" src="/static/js/main.js"></script>
 </body>
 </html>
