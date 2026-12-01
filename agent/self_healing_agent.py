@@ -45,7 +45,7 @@ from agent.cli import main as _cli_main
 # ── Config ────────────────────────────────────────────────────────
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
-AI_PROVIDER = os.environ.get("AI_PROVIDER", "claude").lower()
+AI_PROVIDER = os.environ.get("AI_PROVIDER", "gemini").lower()
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
 REPO_NAME = os.environ.get("REPO_NAME")
 PR_NUMBER = os.environ.get("PR_NUMBER")
